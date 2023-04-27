@@ -120,7 +120,7 @@ identifiers:
     TABLE: 'deads' ## Tabla en la que está la información
     COLUMN: 'Deads' ## Columna la cual se agarrará la información en concreto.
     WHERE: 'player_uuid="%player_uuid%" AND player_name="%player_name%" ##Condicional, la cual ayudará a especificar y obtener la información de usuarios en concretos, la cual, se buscará bajo una columna X llamada "player_uuid" a un usuario cuya variable es "%player_uuid%" (Esta se reemplaza al buscar), para obtener la información concreta de ese usuario, lo mismo pasa con player_name.
-    TIMER: 200 ## Tiempo en segundos, determinará cada cuanto segundos subirá la información a la respectiva base de datos.
+    TIMER: 200 ## Tiempo en segundos, determinará cada cuanto segundos descargará la información a la respectiva base de datos.
     loading: '&cLoading information...' ## (OPCIONAL) Reemplazará la información si el proyecto todavía no ha consultado en la base de datos, bajo ese texto.
     result-not-found: '0' ## (OPCIONAL) Reemplazará la información si el proyecto ya consultó en la base de datos, pero no encontró información.
 ```
@@ -134,13 +134,25 @@ identifiers:
     result-not-found: 'Not Found' ## (OPCIONAL) Reemplazará la información si el proyecto ya consultó en la base de datos, pero no encontró información.
     loading: '&cLoading information...' ## (OPCIONAL) Reemplazará la información si el proyecto todavía no ha consultado en la base de datos, bajo ese texto.
     KEY: 'Value' ## Key la cual se agarrará la información en concreto. (Key: value)
-    TIMER: 160 ## Tiempo en segundos, determinará cada cuanto segundos subirá la información a la respectiva base de datos.
+    TIMER: 160 ## Tiempo en segundos, determinará cada cuanto segundos descargará la información a la respectiva base de datos.
     WHERE: ##Condicional, la cual ayudará a especificar y obtener la información de usuarios en concretos, la cual, se buscará bajo una columna X llamada "player_uuid" a un usuario cuya variable es "%player_uuid%" (Esta se reemplaza al buscar), para obtener la información concreta de ese usuario, lo mismo pasa con player_name.
     - 'playerName:%player_name%'
     - 'playerUUID:%player_uuid%'
 ```
 
 Si usted está usando una instancia Redis, lamentablemente, debido a que Redis guarda su información en caché, no es compatible.
+
+## Establecer comunicación entre servidores mediante Redis
+
+Debido a que, Redis es una base de datos que almacena la información en caché, lamentablemente no puede guardar la información de los jugadores como tal dentro de su base de datos, más sin embargo, lo que si podemos incluir, es que se permita la comunicación entre dos servidores mediante Redis.
+
+Por lo tanto, se deberá utilizar la siguiente sintaxis:
+```
+identifiers:
+  'skywars_wins': ## Este debe ser igual a la variable que usted desea subir a su base de datos, y será la misma en la que usted deberá pegar en su servidor de destino, lo único que usted necesita es que ambos servidores estén entrelazados y conectados a su servidor de Redis mediante este proyecto.
+    targetServer: hub ## Este es el servidor destino, el cual recibirá la información de %skywars_wins% del jugador. Y para acceder a la misma infoormación, se usará la misma variable, solo incluyendo el identificador de este proyecto, el que es, %MySQLBridge_<placeholder> (En este caso, %MySQLBridge_skywars_wins%)
+    TIMER: 20  ## Tiempo en segundos, determinará cada cuanto segundos preguntará por la información a la respectiva base de datos y a los servidores conectados.
+``` 
 
 ## Compilación y Construcción de Proyecto
 
