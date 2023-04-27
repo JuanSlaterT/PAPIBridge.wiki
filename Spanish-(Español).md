@@ -128,11 +128,16 @@ identifiers:
 Si usted está usando una instancia MongoDB, debe seguir la siguiente sintaxis:
 ```
 identifiers:
-  'player_health': ## Este debe ser igual a la variable que usted desea subir a su base de datos
-    TYPE: "UPLOAD" ## Inicialización del tipo.
-    Collection: healthCollection ## Colección en la que se guardará la información (Se crea automáticamente)
-    KEY-TO-SAVE-INFO: 'Value' ## Key en la que se guardará la información que nos trae la variable (key: valor)
+  'savedHealth':  ## Este será el nombre en el que se pegará dentro del servidor destino, bajo la variable de %MySQLBridge_<placeholder> (En este caso, %MySQLBridge_savedHealth%) 
+    TYPE: "DOWNLOAD" ## Inicialización del tipo.
+    Collection: healthCollection ## Colección en la que está la información
+    result-not-found: 'Not Found' ## (OPCIONAL) Reemplazará la información si el proyecto ya consultó en la base de datos, pero no encontró información.
+    loading: '&cLoading information...' ## (OPCIONAL) Reemplazará la información si el proyecto todavía no ha consultado en la base de datos, bajo ese texto.
+    KEY: 'Value' ## Key la cual se agarrará la información en concreto. (Key: value)
     TIMER: 160 ## Tiempo en segundos, determinará cada cuanto segundos subirá la información a la respectiva base de datos.
+    WHERE: ##Condicional, la cual ayudará a especificar y obtener la información de usuarios en concretos, la cual, se buscará bajo una columna X llamada "player_uuid" a un usuario cuya variable es "%player_uuid%" (Esta se reemplaza al buscar), para obtener la información concreta de ese usuario, lo mismo pasa con player_name.
+    - 'playerName:%player_name%'
+    - 'playerUUID:%player_uuid%'
 ```
 
 Si usted está usando una instancia Redis, lamentablemente, debido a que Redis guarda su información en caché, no es compatible.
