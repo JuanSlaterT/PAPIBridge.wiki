@@ -8,6 +8,7 @@
 - [Establecer conexión con base de datos](#establecer-conexión-con-base-de-datos)
 - [Subir información a base de datos](#subir-información-a-base-de-datos)
 - [Descargar información de la base de datos](#descargar-información-de-la-base-de-datos)
+- [Establecer comunicación entre servidores mediante Redis](#establecer-comunicación-entre-servidores-mediante-redis)
 - [Compilación y Construcción de Proyecto](#compilación-y-construcción-de-proyecto)
 
 ## Descripción
