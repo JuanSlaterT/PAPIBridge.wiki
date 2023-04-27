@@ -142,7 +142,7 @@ identifiers:
 
 Si usted está usando una instancia Redis, lamentablemente, debido a que Redis guarda su información en caché, no es compatible.
 
-## Complicación y Construcción de Proyecto
+## Compilación y Construcción de Proyecto
 
 1) Clonar este repositorio.
 2) En caso de hacer ediciones, hágalo.
